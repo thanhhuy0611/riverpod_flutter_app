@@ -35,7 +35,7 @@ class HomeScreen extends ConsumerWidget {
     final String greeting = ref.watch(greetingProvider);
 
     // StateProvider example
-    int valueCounter = ref.watch(counterProvider.state).state;
+    int valueCounter = ref.watch(counterProvider);
 
     // ChangeNotifierProvider example
     final BigCounterModel bigCounterModel = ref.watch(bigCounterModelProvider);
@@ -98,7 +98,7 @@ class HomeScreen extends ConsumerWidget {
               // Counter button
               FloatingActionButton(
                 backgroundColor: primaryColor,
-                onPressed: () => ref.read(counterProvider.state).state++,
+                onPressed: () => ref.read(counterProvider.notifier).state++,
                 child: const Icon(Icons.add),
               ),
               // Theme button
